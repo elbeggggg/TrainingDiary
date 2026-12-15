@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TrainingDiary.Api/TrainingDiary.Api.csproj" />
+  <Project Path="TrainingDiary.Client/TrainingDiary.Client.csproj" />
+</Solution>

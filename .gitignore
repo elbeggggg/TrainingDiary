@@ -1,0 +1,41 @@
+# Visual Studio, .NET
+.vs/
+.vscode/
+.idea/
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pubxml
+*.pubxml.user
+
+# Локальные настройки, журналы и ключи
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+http-client.private.env.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+logs/
+*.token
+*.session
+*.bin
+
+# Базы данных и резервные копии
+*.mdf
+*.ndf
+*.ldf
+*.bak
+*.db
+*.db-*
+*.sqlite*
+*.zip
