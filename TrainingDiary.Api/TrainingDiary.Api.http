@@ -1,0 +1,132 @@
+@baseUrl = https://localhost:7077
+@testLogin = example-user
+# Задайте временный пароль для тестового пользователя перед запуском запросов.
+@testPassword =
+
+
+GET {{baseUrl}}/api/health
+
+###
+
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "login": "{{testLogin}}",
+  "password": "{{testPassword}}"
+}
+
+###
+
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "{{testLogin}}",
+  "password": "{{testPassword}}"
+}
+
+###
+
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+
+###
+
+# @name createTraining
+POST {{baseUrl}}/api/trainings
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "date": "2026-11-20"
+}
+
+###
+
+GET {{baseUrl}}/api/trainings
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+GET {{baseUrl}}/api/trainings/{{createTraining.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+PUT {{baseUrl}}/api/trainings/{{createTraining.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "date": "2026-11-19"
+}
+
+###
+
+# @name createExercise
+POST {{baseUrl}}/api/trainings/{{createTraining.response.body.$.id}}/exercises
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "name": "Жим лёжа",
+  "sets": 3,
+  "repetitions": 8,
+  "weightKg": 40
+}
+
+###
+
+GET {{baseUrl}}/api/trainings/{{createTraining.response.body.$.id}}/exercises
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+GET {{baseUrl}}/api/exercises/{{createExercise.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+PUT {{baseUrl}}/api/exercises/{{createExercise.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json; charset=utf-8
+
+{
+  "name": "Жим лёжа",
+  "sets": 3,
+  "repetitions": 8,
+  "weightKg": 42.5
+}
+
+###
+
+GET {{baseUrl}}/api/stats
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+GET {{baseUrl}}/api/stats/progress?exerciseName=%D0%96%D0%B8%D0%BC%20%D0%BB%D1%91%D0%B6%D0%B0
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+GET {{baseUrl}}/api/stats/progress/%D0%96%D0%B8%D0%BC%20%D0%BB%D1%91%D0%B6%D0%B0
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+DELETE {{baseUrl}}/api/exercises/{{createExercise.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+DELETE {{baseUrl}}/api/trainings/{{createTraining.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{login.response.body.$.accessToken}}
